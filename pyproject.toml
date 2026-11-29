@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omr-piano"
+version = "0.2.0"
+description = "Scale-invariant hybrid YOLO + Computer Vision Optical Music Recognition pipeline for piano scores"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "opencv-python>=4.8.0",
+    "numpy>=1.24.0",
+    "ultralytics>=8.3.0",
+]
+
+[project.optional-dependencies]
+pdf = ["pymupdf>=1.24.0"]
+dev = ["pytest>=7.0.0"]
+
+[project.scripts]
+omr-piano = "run_omr:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

@@ -1,0 +1,5 @@
+opencv-python>=4.8.0
+numpy>=1.24.0
+ultralytics>=8.3.0
+# Optional cross-platform PDF backend (Windows 10/11 already uses Windows.Data.Pdf; Linux/macOS can use poppler-utils or pymupdf)
+# pymupdf>=1.24.0

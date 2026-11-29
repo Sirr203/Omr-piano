@@ -1,0 +1,19 @@
+# Model checkpoints (distribute via GitHub Releases / Drive, not Git)
+*.pt
+*.onnx
+*.engine
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Notebooks & local datasets / copyrighted sheet files
+.ipynb_checkpoints/
+*.pdf
+data/
+weights/
+tmp/
