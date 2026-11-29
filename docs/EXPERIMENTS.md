@@ -13,9 +13,10 @@ All models were trained on the piano repertoire subset of `DeepScores_V2_Dense` 
 |---|---|---|---|---|---|---|---|
 | **Baseline V1** (`train_v2_fliplr_fixed`, `max_det=300`) | Full page `1280px` | 168 | 150 | 0.794 | 0.684 | 0.718 | 0.475 |
 | **Baseline V1** (eval `max_det=2355`) | Full page `1280px` | 168 | 150 | 0.809 | 0.688 | 0.725 | 0.501 |
-| **V2 Sp-Normalized Tiled** (`train_v3_sp20_tiled`) | `Sp=20` tiled `800x800` | 27 | 15 | **0.982** | **0.990** | **0.996** | **0.943** |
+| **V2 Sp-Normalized Tiled** (`train_v3_sp20_tiled`) | `Sp=20` tiled `800x800` | 27 | 15 | 0.982 | 0.990 | 0.996 | 0.943 |
+| **V2 Sp-Normalized Tiled** (`train_v3_sp20_tiled`, final) | `Sp=20` tiled `800x800` | 27 | 34 | **0.986** | **0.991** | **0.998** | **0.956** |
 
-*Training hardware: Google Colab free-tier Tesla T4 (`14.9 GiB` VRAM), YOLOv8s (`batch=12`, `cos_lr=True`, horizontal/vertical flips and random erasing disabled).*
+*At Epoch 34 (`train_v3_sp20_tiled`), validation losses continued improving monotonically (`val/box_loss = 0.275`, `val/cls_loss = 0.148`, `mAP@50 = 0.9975`, `mAP@50-95 = 0.9561`). Training hardware: Google Colab free-tier Tesla T4 (`14.9 GiB` VRAM), YOLOv8s (`batch=12`, `cos_lr=True`, horizontal/vertical flips and random erasing disabled).*
 
 ### Root Causes Diagnosed in Baseline V1
 1. **Density Saturation (`max_det=300`)**: Piano pages in `DeepScores_V2_Dense` validation contain up to `2,355` symbols per page, silently capping recall under YOLO's default `300` ceiling.
@@ -24,7 +25,7 @@ All models were trained on the piano repertoire subset of `DeepScores_V2_Dense` 
 
 ## 3. End-to-End Pipeline Evaluation on Real Sheet PDFs
 
-Evaluated locally using the V2 Epoch 14 `best.pt` checkpoint (`conf=0.25`, `dpi=300`) on real engraved piano PDFs spanning two different rendering engines (Chrome/Skia and LilyPond):
+Evaluated locally using the V2 Epoch 34 `best.pt` checkpoint (`conf=0.25`, `dpi=300`) on real engraved piano PDFs spanning two different rendering engines (Chrome/Skia and LilyPond):
 
 | Test Score | Rendering / Style | Key / Time Auto-Detection | Detections (`YOLO` / `CV extra`) | Exact-Beat Measures | Key Observations |
 |---|---|---|---|---|---|

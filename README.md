@@ -2,7 +2,7 @@
 
 An end-to-end Optical Music Recognition (OMR) system converting piano sheet music (**multi-page PDFs or images**) directly into valid compressed **MusicXML (`.mxl`)** without external engines like Audiveris or oemer.
 
-By pairing **scale-normalized tiled YOLOv8s (`Sp = 20px`)** for dense symbol localization with **deterministic Computer Vision geometry** for staff lines, grand-staff barlines, and slanted-beam rhythm tracing, the pipeline improves validation `mAP@50-95` from **0.501 → 0.943** over full-page baseline training and reaches **100% (`32/32`)** exact-beat measures on real piano scores.
+By pairing **scale-normalized tiled YOLOv8s (`Sp = 20px`)** for dense symbol localization with **deterministic Computer Vision geometry** for staff lines, grand-staff barlines, and slanted-beam rhythm tracing, the pipeline improves validation `mAP@50-95` from **0.501 → 0.956** over full-page baseline training and reaches **100% (`32/32`)** exact-beat measures on real piano scores.
 
 ---
 
@@ -51,11 +51,15 @@ flowchart LR
 
 | Model Variant | Input Strategy | Classes | Precision | Recall | mAP@50 | mAP@50-95 | Notebook |
 |---|---|---|---:|---:|---:|---:|---|
-| **Baseline V1** (`max_det=300`) | Full page `1280px` | 168 | 0.794 | 0.684 | 0.718 | 0.475 | [01_train_baseline_v1](notebooks/01_train_baseline_v1.ipynb) |
-| **Baseline V1** (`max_det=2355`) | Full page `1280px` | 168 | 0.809 | 0.688 | 0.725 | 0.501 | [01_train_baseline_v1](notebooks/01_train_baseline_v1.ipynb) |
-| **V2 Sp-Normalized Tiled** (Ep. 15) | `Sp=20` tiled `800×800` | **27** | **0.982** | **0.990** | **0.996** | **0.943** | [02_train_v2_sp20_tiled](notebooks/02_train_v2_sp20_tiled.ipynb) |
+| **Baseline V1** (`max_det=300`, Ep. 150) | Full page `1280px` | 168 | 0.794 | 0.684 | 0.718 | 0.475 | [01_train_baseline_v1](notebooks/01_train_baseline_v1.ipynb) |
+| **Baseline V1** (`max_det=2355`, Ep. 150) | Full page `1280px` | 168 | 0.809 | 0.688 | 0.725 | 0.501 | [01_train_baseline_v1](notebooks/01_train_baseline_v1.ipynb) |
+| **V2 Sp-Normalized Tiled** (Ep. 34) | `Sp=20` tiled `800×800` | **27** | **0.986** | **0.991** | **0.998** | **0.956** | [02_train_v2_sp20_tiled](notebooks/02_train_v2_sp20_tiled.ipynb) |
 
-### End-to-End Evaluation on Real Sheet PDFs (V2 Epoch 14 `best.pt`, Local Inference)
+<p align="center">
+  <img src="assets/v2_training_curve.png" alt="V1 vs V2 Training Curve (Epochs 1-34)" width="88%"/>
+</p>
+
+### End-to-End Evaluation on Real Sheet PDFs (V2 Epoch 34 `best.pt`, Local Inference)
 
 | Score | Auto Header Inference | YOLO Noteheads / CV Extra | Exact-Beat Measures | Key Highlights |
 |---|---|---|---:|---|
@@ -98,12 +102,12 @@ omr-piano/
 
 ### 1. Installation
 ```bash
-git clone https://github.com/Sirr203/omr-piano.git
-cd omr-piano
+git clone https://github.com/Sirr203/Omr-piano.git
+cd Omr-piano
 pip install -r requirements.txt
 ```
 - **PDF support**: Windows 10/11 uses built-in `Windows.Data.Pdf` automatically. On Linux/macOS, install `poppler-utils` (`pdftoppm`) or `pip install pymupdf`.
-- **Pretrained Checkpoint**: Download the stripped V2 `best.pt` (`22.6 MB`) from [GitHub Releases](https://github.com/Sirr203/omr-piano/releases) and place it at `weights/best.pt` (or pass `--model path/to/best.pt`). Checkpoints are excluded from Git tracking via `.gitignore`.
+- **Pretrained Checkpoint**: Download the stripped V2 `best.pt` (`22.6 MB`) from [GitHub Releases](https://github.com/Sirr203/Omr-piano/releases) and place it at `weights/best.pt` (or pass `--model path/to/best.pt`). Checkpoints are excluded from Git tracking via `.gitignore`.
 
 ### 2. Run Inference (CLI)
 ```bash
